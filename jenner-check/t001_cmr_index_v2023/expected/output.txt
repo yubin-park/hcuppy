@@ -1,0 +1,25 @@
+                            Elixhauser Comorbidity Software Refined for ICD-10-CM Diagnoses                            1
+                                                                                   16:44 Tuesday, December 1, 2026
+                           Assignment of In-Hospital Mortality and 30-Day Readmission Indices
+                                              Means of Comorbidity Indices
+
+                                                  The MEANS Procedure
+
+      Variable               Label                                                         N  N Miss          Mean
+      ------------------------------------------------------------------------------------------------------------
+      CMR_Index_Readmission  Comorbidity index for risk of 30-day, all-cause readmission  12       0    45.1666667
+      CMR_Index_Mortality    Comorbidity index for risk of in-hospital mortality          12       0    27.3333333
+      ------------------------------------------------------------------------------------------------------------
+
+     Variable               Label                                                             Std Dev       Minimum
+     --------------------------------------------------------------------------------------------------------------
+     CMR_Index_Readmission  Comorbidity index for risk of 30-day, all-cause readmission    40.2781992    22.0000000
+     CMR_Index_Mortality    Comorbidity index for risk of in-hospital mortality            37.7319092     4.0000000
+     --------------------------------------------------------------------------------------------------------------
+
+            Variable               Label                                                             Maximum
+            ------------------------------------------------------------------------------------------------
+            CMR_Index_Readmission  Comorbidity index for risk of 30-day, all-cause readmission   131.0000000
+            CMR_Index_Mortality    Comorbidity index for risk of in-hospital mortality           106.0000000
+            ------------------------------------------------------------------------------------------------
+

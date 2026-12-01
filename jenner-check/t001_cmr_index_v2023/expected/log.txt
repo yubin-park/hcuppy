@@ -1,0 +1,258 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample discharge records standing in for the user's SID_2018_CORE_75pct file */
+4          libname in1 '.';
+NOTE: Library IN1 assigned path=..
+5          data in1.SID_2018_CORE_75pct;
+6             length KEY 8 CMR_AIDS CMR_ALCOHOL CMR_ANEMDEF CMR_AUTOIMMUNE CMR_BLDLOSS CMR_CANCER_LEUK CMR_CANCER_LYMPH CMR_CANCER_METS CMR_CANCER_NSITU CMR_CANCER_SOLID CMR_CBVD CMR_HF CMR_COAG CMR_DEMENTIA CMR_DEPRESS CMR_DIAB_CX CMR_DIAB_UNCX CMR_DRUG_ABUSE CMR_HTN_CX CMR_HTN_UNCX CMR_LIVER_MLD CMR_LIVER_SEV CMR_LUNG_CHRONIC CMR_NEURO_MOVT CMR_NEURO_OTH CMR_NEURO_SEIZ CMR_OBESE CMR_PARALYSIS CMR_PERIVASC CMR_PSYCHOSES CMR_PULMCIRC CMR_RENLFL_MOD CMR_RENLFL_SEV CMR_THYROID_HYPO CMR_THYROID_OTH CMR_ULCER_PEPTIC CMR_VALVE CMR_WGHTLOSS 3;
+7             array cm(38) CMR_AIDS CMR_ALCOHOL CMR_ANEMDEF CMR_AUTOIMMUNE CMR_BLDLOSS CMR_CANCER_LEUK CMR_CANCER_LYMPH CMR_CANCER_METS CMR_CANCER_NSITU CMR_CANCER_SOLID CMR_CBVD CMR_HF CMR_COAG CMR_DEMENTIA CMR_DEPRESS CMR_DIAB_CX CMR_DIAB_UNCX CMR_DRUG_ABUSE CMR_HTN_CX CMR_HTN_UNCX CMR_LIVER_MLD CMR_LIVER_SEV CMR_LUNG_CHRONIC CMR_NEURO_MOVT CMR_NEURO_OTH CMR_NEURO_SEIZ CMR_OBESE CMR_PARALYSIS CMR_PERIVASC CMR_PSYCHOSES CMR_PULMCIRC CMR_RENLFL_MOD CMR_RENLFL_SEV CMR_THYROID_HYPO CMR_THYROID_OTH CMR_ULCER_PEPTIC CMR_VALVE CMR_WGHTLOSS;
+8             do KEY = 1 to 12;
+9                do i = 1 to 38;
+10                  cm(i) = (mod(KEY * i, 5) = 0 or mod(KEY + i, 11) = 0);
+11               end;
+12               output;
+13            end;
+14            drop i;
+15         run;
+NOTE: DATA IN1.SID_2018_CORE_75PCT
+
+
+NOTE: The data set IN1.SID_2018_CORE_75PCT has 12 observations and 39 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         /******************************************************************/
+18         /* Title:       ELIXHAUSER COMORBIDITY SOFTWARE REFINED           */
+19         /*              FOR ICD-10-CM INDEX PROGRAM                       */
+20         /*                                                                */
+21         /* Program:     CMR_Index_Program_v2023-1.SAS                     */
+22         /*                                                                */
+23         /* Diagnoses:   v2023-1 of the index is compatible v2023-1        */
+24         /*              of the Elixhauser Comorbidity Software Refined    */
+25         /*              for ICD-10-CM.                                    */
+26         /*                                                                */
+27         /* Description: This SAS program calculates the Elixhauser        */
+28         /*              Comorbidity Software mortality and readmission    */
+29         /*              indices. The program assumes all 38 data elements */
+30         /*              for the comorbidity measures (starting with the   */
+31         /*              prefix CMR_) are available on the input file and  */
+32         /*              were assigned using indicators that the diagnosis */
+33         /*              was present on admission                          */
+34         /*                                                                */
+35         /* Note:	    The SAS programs CMR_Format_Program_v2023-1 and   */
+36         /*              CMR_Mapping_Program_v2023-1 must be run prior     */
+37         /*	            to running this index program.                    */
+38         /*                                                                */
+39         /* Output:	    This program appends the two comorbidity indices  */
+40         /*	            to the input SAS file.  The data elements are:    */
+41         /*              CMR_Index_Mortality and CMR_Index_Readmission.    */
+42         /*                                                                */
+43         /******************************************************************/
+44
+45         /*******************************************************************/
+46         /*      THE SAS MACRO FLAGS BELOW MUST BE UPDATED BY THE USER      */
+47         /*  These macro variables must be set to define the locations,     */
+48         /*  names, and characteristics of your input and output SAS        */
+49         /*  formatted data.                                                */
+50         /*******************************************************************/
+51
+52         /**********************************************/
+53         /*          SPECIFY FILE LOCATIONS            */
+54         /**********************************************/
+55         LIBNAME  IN1     '.';                    * Location of input discharge data.   <===USER MUST MODIFY;
+NOTE: Library IN1 assigned path=..
+56         LIBNAME  OUT1    '.';                    * Location of output data.             <===USER MUST MODIFY;
+NOTE: Library OUT1 assigned path=..
+57
+58         /*********************************************/
+59         /*   SPECIFY INPUT FILE CHARACTERISTICS      */
+60         /*********************************************/
+61         * Specify the number of observations to use from the
+62           input dataset.  Use MAX to use all observations and
+63           use a smaller value for testing the program;             %LET OBS = MAX;        *<===USER MAY MODIFY;
+64
+65         /*********************************************/
+66         /*  NUMBER OF COMORBIDITY VARIABLES, V2023.1 */
+67         /*********************************************/
+68         * Number of comorbidity variables in V2023.1.
+69           This assumes comorbidities were assigned using
+70           present on admission indicators;
+71           %Let    NUMcomorb_ = 38;            *<===DO NOT MODIFY;
+72
+73         /**********************************************/
+74         /*          SPECIFY FILE NAMES                */
+75         /**********************************************/
+76         * Input SAS file member name;                               %Let CORE = SID_2018_CORE_75pct;     *<===USER MUST MODIFY;
+77         * Output SAS file member name;                              %Let OUT  = SID_2018_CORE_75pct_v231;    *<===USER MUST MODIFY;
+78
+79
+80         TITLE1 'Elixhauser Comorbidity Software Refined for ICD-10-CM Diagnoses';
+81         TITLE2 'Assignment of In-Hospital Mortality and 30-Day Readmission Indices';
+82
+83
+84         DATA OUT1.&OUT.;
+85            SET  IN1.&CORE ;
+86
+87            Length
+88                 CMR_Index_Readmission CMR_Index_Mortality 3;
+89
+90            LABEL
+91                 CMR_Index_Readmission = 'Comorbidity index for risk of 30-day, all-cause readmission'
+92                 CMR_Index_Mortality   = 'Comorbidity index for risk of in-hospital mortality'
+93                 ;
+94
+95            /***********************************************************/
+96            /*  Weights for calculating readmission index              */
+97            /***********************************************************/
+98            rwAIDS         =  5 ;
+99            rwALCOHOL      =  3 ;
+100           rwANEMDEF      =  5 ;
+101           rwAUTOIMMUNE   =  2 ;
+102           rwBLDLOSS      =  2 ;
+103           rwCANCER_LEUK  = 10 ;
+104           rwCANCER_LYMPH =  7 ;
+105           rwCANCER_METS  = 11 ;
+106           rwCANCER_NSITU =  0 ;
+107           rwCANCER_SOLID =  7 ;
+108           rwCBVD         =  0 ;
+109           rwHF           =  7 ;
+110           rwCOAG         =  3 ;
+111           rwDEMENTIA     =  1 ;
+112           rwDEPRESS      =  2 ;
+113           rwDIAB_CX      =  4 ;
+114           rwDIAB_UNCX    =  0 ;
+115           rwDRUG_ABUSE   =  6 ;
+116           rwHTN_CX       =  0 ;
+117           rwHTN_UNCX     =  0 ;
+118           rwLIVER_MLD    =  3 ;
+119           rwLIVER_SEV    = 10 ;
+120           rwLUNG_CHRONIC =  4 ;
+121           rwNEURO_MOVT   =  1 ;
+122           rwNEURO_OTH    =  2 ;
+123           rwNEURO_SEIZ   =  5 ;
+124           rwOBESE        = -2 ;
+125           rwPARALYSIS    =  3 ;
+126           rwPERIVASC     =  1 ;
+127           rwPSYCHOSES    =  6 ;
+128           rwPULMCIRC     =  3 ;
+129           rwRENLFL_MOD   =  4 ;
+130           rwRENLFL_SEV   =  8 ;
+131           rwTHYROID_HYPO =  0 ;
+132           rwTHYROID_OTH  =  0 ;
+133           rwULCER_PEPTIC =  2 ;
+134           rwVALVE        =  0 ;
+135           rwWGHTLOSS     =  6 ;
+136
+137           /***********************************************************/
+138           /*  Weights for calculating mortality index                */
+139           /***********************************************************/
+140           mwAIDS         = -4 ;
+141           mwALCOHOL      = -1 ;
+142           mwANEMDEF      = -3 ;
+143           mwAUTOIMMUNE   =  0 ;
+144           mwBLDLOSS      = -4 ;
+145           mwCANCER_LEUK  =  9 ;
+146           mwCANCER_LYMPH =  5 ;
+147           mwCANCER_METS  = 22 ;
+148           mwCANCER_NSITU =  0 ;
+149           mwCANCER_SOLID = 10 ;
+150           mwCBVD         =  5 ;
+151           mwHF           = 14 ;
+152           mwCOAG         = 14 ;
+153           mwDEMENTIA     =  5 ;
+154           mwDEPRESS      = -8 ;
+155           mwDIAB_CX      = -2 ;
+156           mwDIAB_UNCX    =  0 ;
+157           mwDRUG_ABUSE   = -7 ;
+158           mwHTN_CX       =  1 ;
+159           mwHTN_UNCX     =  0 ;
+160           mwLIVER_MLD    =  2 ;
+161           mwLIVER_SEV    = 16 ;
+162           mwLUNG_CHRONIC =  2 ;
+163           mwNEURO_MOVT   = -1 ;
+164           mwNEURO_OTH    = 22 ;
+165           mwNEURO_SEIZ   =  2 ;
+166           mwOBESE        = -7 ;
+167           mwPARALYSIS    =  4 ;
+168           mwPERIVASC     =  3 ;
+169           mwPSYCHOSES    = -9 ;
+170           mwPULMCIRC     =  4 ;
+171           mwRENLFL_MOD   =  3 ;
+172           mwRENLFL_SEV   =  7 ;
+173           mwTHYROID_HYPO = -3 ;
+174           mwTHYROID_OTH  = -8 ;
+175           mwULCER_PEPTIC =  0 ;
+176           mwVALVE        =  0 ;
+177           mwWGHTLOSS     = 13 ;
+178
+179           /***********************************************************/
+180           /*      Arrays Used to Assign Final Indexes                */
+181           /***********************************************************/
+182           array cmvars(&NUMcomorb_) 	    CMR_AIDS       CMR_ALCOHOL      CMR_ANEMDEF      CMR_AUTOIMMUNE   CMR_BLDLOSS      CMR_CANCER_LEUK  CMR_CANCER_LYMPH CMR_CANCER_METS  CMR_CANCER_NSITU
+183                           CMR_CANCER_SOLID CMR_CBVD       CMR_HF           CMR_COAG         CMR_DEMENTIA     CMR_DEPRESS      CMR_DIAB_CX      CMR_DIAB_UNCX    CMR_DRUG_ABUSE   CMR_HTN_CX
+184                           CMR_HTN_UNCX     CMR_LIVER_MLD  CMR_LIVER_SEV    CMR_LUNG_CHRONIC CMR_NEURO_MOVT   CMR_NEURO_OTH    CMR_NEURO_SEIZ   CMR_OBESE        CMR_PARALYSIS    CMR_PERIVASC
+185                           CMR_PSYCHOSES    CMR_PULMCIRC   CMR_RENLFL_MOD   CMR_RENLFL_SEV   CMR_THYROID_HYPO CMR_THYROID_OTH  CMR_ULCER_PEPTIC CMR_VALVE        CMR_WGHTLOSS
+186        					;
+187
+188           array rwcms(&NUMcomorb_) 	rwAIDS       rwALCOHOL      rwANEMDEF      rwAUTOIMMUNE  rwBLDLOSS      rwCANCER_LEUK  rwCANCER_LYMPH rwCANCER_METS  rwCANCER_NSITU rwCANCER_SOLID
+189                            rwCBVD      rwHF         rwCOAG         rwDEMENTIA     rwDEPRESS     rwDIAB_CX      rwDIAB_UNCX    rwDRUG_ABUSE   rwHTN_CX       rwHTN_UNCX
+190        					rwLIVER_MLD rwLIVER_SEV  rwLUNG_CHRONIC rwNEURO_MOVT   rwNEURO_OTH   rwNEURO_SEIZ   rwOBESE        rwPARALYSIS    rwPERIVASC     rwPSYCHOSES
+191        					rwPULMCIRC  rwRENLFL_MOD rwRENLFL_SEV   rwTHYROID_HYPO rwTHYROID_OTH rwULCER_PEPTIC rwVALVE        rwWGHTLOSS
+192        					;
+193
+194           array mwcms(&NUMcomorb_) 	mwAIDS       mwALCOHOL      mwANEMDEF      mwAUTOIMMUNE  mwBLDLOSS      mwCANCER_LEUK  mwCANCER_LYMPH mwCANCER_METS  mwCANCER_NSITU mwCANCER_SOLID
+195                            mwCBVD      mwHF         mwCOAG         mwDEMENTIA     mwDEPRESS     mwDIAB_CX      mwDIAB_UNCX    mwDRUG_ABUSE   mwHTN_CX       mwHTN_UNCX
+196        					mwLIVER_MLD mwLIVER_SEV  mwLUNG_CHRONIC mwNEURO_MOVT   mwNEURO_OTH   mwNEURO_SEIZ   mwOBESE        mwPARALYSIS    mwPERIVASC     mwPSYCHOSES
+197        					mwPULMCIRC  mwRENLFL_MOD mwRENLFL_SEV   mwTHYROID_HYPO mwTHYROID_OTH mwULCER_PEPTIC mwVALVE        mwWGHTLOSS
+198        					;
+199
+200           array ricms(&NUMcomorb_)     riAIDS       riALCOHOL      riANEMDEF      riAUTOIMMUNE   riBLDLOSS      riCANCER_LEUK  riCANCER_LYMPH riCANCER_METS  riCANCER_NSITU riCANCER_SOLID
+201                            riCBVD      riHF         riCOAG         riDEMENTIA     riDEPRESS      riDIAB_CX      riDIAB_UNCX    riDRUG_ABUSE   riHTN_CX       riHTN_UNCX
+202        					riLIVER_MLD riLIVER_SEV  riLUNG_CHRONIC riNEURO_MOVT   riNEURO_OTH    riNEURO_SEIZ   riOBESE        riPARALYSIS    riPERIVASC     riPSYCHOSES
+203        					riPULMCIRC  riRENLFL_MOD riRENLFL_SEV   riTHYROID_HYPO riTHYROID_OTH  riULCER_PEPTIC riVALVE        riWGHTLOSS
+204        					;
+205
+206           array micms(&NUMcomorb_)     miAIDS       miALCOHOL      miANEMDEF      miAUTOIMMUNE   miBLDLOSS      miCANCER_LEUK  miCANCER_LYMPH miCANCER_METS  miCANCER_NSITU miCANCER_SOLID
+207                            miCBVD      miHF         miCOAG         miDEMENTIA     miDEPRESS      miDIAB_CX      miDIAB_UNCX    miDRUG_ABUSE   miHTN_CX       miHTN_UNCX
+208        					miLIVER_MLD miLIVER_SEV  miLUNG_CHRONIC miNEURO_MOVT   miNEURO_OTH    miNEURO_SEIZ   miOBESE        miPARALYSIS    miPEmiVASC     miPSYCHOSES
+209        					miPULMCIRC  miRENLFL_MOD miRENLFL_SEV   miTHYROID_HYPO miTHYROID_OTH  miULCER_PEPTIC miVALVE        miWGHTLOSS
+210        					;
+211
+212           *****Calculate readmission and mortality indices;
+213           do i = 1 to &NUMcomorb_;
+214              ricms[i]=cmvars[i]*rwcms[i];
+215              micms[i]=cmvars[i]*mwcms[i];
+216           end;
+217
+218           CMR_Index_Readmission = sum(of ricms[*]);
+219           CMR_Index_Mortality   = sum(of micms[*]);
+220
+221           ***drop all intermediate variables;
+222           drop rw: mw: ri: mi: i;
+223        RUN;
+NOTE: DATA OUT1.SID_2018_CORE_75PCT_V231
+
+
+NOTE: There were 12 observations read from the data set IN1.SID_2018_CORE_75PCT.
+NOTE: The data set OUT1.SID_2018_CORE_75PCT_V231 has 12 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+224
+225
+226        /***********************************/
+227        /*  Means of comorbidity variables */
+228        /***********************************/
+229        PROC MEANS DATA=OUT1.&OUT.  N NMISS MEAN STD MIN MAX;
+230          VAR    CMR_Index_Readmission CMR_Index_Mortality ;
+231           TITLE3 'Means of Comorbidity Indices';
+232        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+233
+234
+235
+236
+237

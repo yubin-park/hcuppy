@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cmr_index_v2023",
+  "source_file": "hcuppy/data/CMR_Index_Program_v2023-1.sas",
+  "source_blob_sha": "fde1b2f7f143139e8d656869ea1d4eec8d0f43b1",
+  "source_commit": "a2e9b8d4405a8ccbe710f94013a19fd96b8ee044",
+  "notes": "AHRQ Elixhauser CMR index program (readmission/mortality weights over the 38 CMR_ flags); libnames pointed at the run directory and a 12-row discharge sample generated in the autoexec."
+}

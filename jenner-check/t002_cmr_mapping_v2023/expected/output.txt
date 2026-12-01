@@ -1,0 +1,91 @@
+                            Elixhauser Comorbidity Software Refined for ICD-10-CM Diagnoses                            1
+                                                                                   16:44 Tuesday, December 1, 2026
+                                              Comorbidity Mapping Program
+                                             Means of Comorbidity Variables
+
+                                                  The MEANS Procedure
+
+ Variable          Label                                           N  N Miss          Mean       Std Dev       Minimum
+ ---------------------------------------------------------------------------------------------------------------------
+ CMR_AIDS          Acquired immune deficiency syndrome            12       0     0.3333333     0.4923660     0.0000000
+ CMR_ALCOHOL       Alcohol abuse                                  12       0     0.4166667     0.5149287     0.0000000
+ CMR_ANEMDEF       Anemias due to other nutritional deficiencies  12       0     0.0833333     0.2886751     0.0000000
+ CMR_AUTOIMMUNE    Autoimmune conditions                          12       0     0.0000000     0.0000000     0.0000000
+ CMR_BLDLOSS       Chronic blood loss anemia (iron deficiency)    12       0     0.0000000     0.0000000     0.0000000
+ CMR_CANCER_LYMPH  Lymphoma                                       12       0     0.0000000     0.0000000     0.0000000
+ CMR_CANCER_LEUK   Leukemia                                       12       0     0.0000000     0.0000000     0.0000000
+ CMR_CANCER_METS   Metastatic cancer                              12       0     0.0833333     0.2886751     0.0000000
+ CMR_CANCER_NSITU  Solid tumor without metastasis, in situ        12       0     0.0000000     0.0000000     0.0000000
+ CMR_CANCER_SOLID  Solid tumor without metastasis, malignant      12       0     0.0000000     0.0000000     0.0000000
+ CMR_CBVD          Cerebrovascular disease                        12       0     0.0833333     0.2886751     0.0000000
+ CMR_HF            Heart failure                                  12       0     0.0833333     0.2886751     0.0000000
+ CMR_COAG          Coagulopathy                                   12       0     0.0000000     0.0000000     0.0000000
+ CMR_DEMENTIA      Dementia                                       12       0     0.0000000     0.0000000     0.0000000
+ CMR_DEPRESS       Depression                                     12       0     0.3333333     0.4923660     0.0000000
+ CMR_DIAB_UNCX     Diabetes without chronic complications         12       0     0.0000000     0.0000000     0.0000000
+ CMR_DIAB_CX       Diabetes with chronic complications            12       0     0.3333333     0.4923660     0.0000000
+ CMR_DRUG_ABUSE    Drug abuse                                     12       0     0.0000000     0.0000000     0.0000000
+ CMR_HTN_CX        Hypertension, complicated                      12       0     0.1666667     0.3892495     0.0000000
+ CMR_HTN_UNCX      Hypertension, uncomplicated                    12       0     0.0000000     0.0000000     0.0000000
+ CMR_LIVER_MLD     Liver disease, mild                            12       0     0.0833333     0.2886751     0.0000000
+ CMR_LIVER_SEV     Liver disease, moderate to severe              12       0     0.0000000     0.0000000     0.0000000
+ CMR_LUNG_CHRONIC  Chronic pulmonary disease                      12       0     0.0000000     0.0000000     0.0000000
+ CMR_NEURO_MOVT    Neurological disorders affecting movement      12       0     0.0000000     0.0000000     0.0000000
+ CMR_NEURO_OTH     Other neurological disorders                   12       0     0.0000000     0.0000000     0.0000000
+ CMR_NEURO_SEIZ    Seizures and epilepsy                          12       0     0.0000000     0.0000000     0.0000000
+ CMR_OBESE         Obesity                                        12       0     0.5000000     0.5222330     0.0000000
+ CMR_PARALYSIS     Paralysis                                      12       0     0.0833333     0.2886751     0.0000000
+ CMR_PERIVASC      Peripheral vascular disease                    12       0     0.0000000     0.0000000     0.0000000
+ CMR_PSYCHOSES     Psychoses                                      12       0     0.0000000     0.0000000     0.0000000
+ CMR_PULMCIRC      Pulmonary circulation disease                  12       0     0.0000000     0.0000000     0.0000000
+ CMR_RENLFL_MOD    Renal failure, moderate                        12       0     0.0000000     0.0000000     0.0000000
+ CMR_RENLFL_SEV    Renal failure, severe                          12       0     0.0000000     0.0000000     0.0000000
+ CMR_THYROID_HYPO  Hypothyroidism                                 12       0     0.0000000     0.0000000     0.0000000
+ CMR_THYROID_OTH   Other thyroid disorders                        12       0     0.0000000     0.0000000     0.0000000
+ CMR_ULCER_PEPTIC  Peptic ulcer disease x bleeding                12       0     0.0000000     0.0000000     0.0000000
+ CMR_VALVE         Valvular disease                               12       0     0.0000000     0.0000000     0.0000000
+ CMR_WGHTLOSS      Weight loss                                    12       0     0.0000000     0.0000000     0.0000000
+ ---------------------------------------------------------------------------------------------------------------------
+
+                     Variable          Label                                               Maximum
+                     -----------------------------------------------------------------------------
+                     CMR_AIDS          Acquired immune deficiency syndrome               1.0000000
+                     CMR_ALCOHOL       Alcohol abuse                                     1.0000000
+                     CMR_ANEMDEF       Anemias due to other nutritional deficiencies     1.0000000
+                     CMR_AUTOIMMUNE    Autoimmune conditions                             0.0000000
+                     CMR_BLDLOSS       Chronic blood loss anemia (iron deficiency)       0.0000000
+                     CMR_CANCER_LYMPH  Lymphoma                                          0.0000000
+                     CMR_CANCER_LEUK   Leukemia                                          0.0000000
+                     CMR_CANCER_METS   Metastatic cancer                                 1.0000000
+                     CMR_CANCER_NSITU  Solid tumor without metastasis, in situ           0.0000000
+                     CMR_CANCER_SOLID  Solid tumor without metastasis, malignant         0.0000000
+                     CMR_CBVD          Cerebrovascular disease                           1.0000000
+                     CMR_HF            Heart failure                                     1.0000000
+                     CMR_COAG          Coagulopathy                                      0.0000000
+                     CMR_DEMENTIA      Dementia                                          0.0000000
+                     CMR_DEPRESS       Depression                                        1.0000000
+                     CMR_DIAB_UNCX     Diabetes without chronic complications            0.0000000
+                     CMR_DIAB_CX       Diabetes with chronic complications               1.0000000
+                     CMR_DRUG_ABUSE    Drug abuse                                        0.0000000
+                     CMR_HTN_CX        Hypertension, complicated                         1.0000000
+                     CMR_HTN_UNCX      Hypertension, uncomplicated                       0.0000000
+                     CMR_LIVER_MLD     Liver disease, mild                               1.0000000
+                     CMR_LIVER_SEV     Liver disease, moderate to severe                 0.0000000
+                     CMR_LUNG_CHRONIC  Chronic pulmonary disease                         0.0000000
+                     CMR_NEURO_MOVT    Neurological disorders affecting movement         0.0000000
+                     CMR_NEURO_OTH     Other neurological disorders                      0.0000000
+                     CMR_NEURO_SEIZ    Seizures and epilepsy                             0.0000000
+                     CMR_OBESE         Obesity                                           1.0000000
+                     CMR_PARALYSIS     Paralysis                                         1.0000000
+                     CMR_PERIVASC      Peripheral vascular disease                       0.0000000
+                     CMR_PSYCHOSES     Psychoses                                         0.0000000
+                     CMR_PULMCIRC      Pulmonary circulation disease                     0.0000000
+                     CMR_RENLFL_MOD    Renal failure, moderate                           0.0000000
+                     CMR_RENLFL_SEV    Renal failure, severe                             0.0000000
+                     CMR_THYROID_HYPO  Hypothyroidism                                    0.0000000
+                     CMR_THYROID_OTH   Other thyroid disorders                           0.0000000
+                     CMR_ULCER_PEPTIC  Peptic ulcer disease x bleeding                   0.0000000
+                     CMR_VALVE         Valvular disease                                  0.0000000
+                     CMR_WGHTLOSS      Weight loss                                       0.0000000
+                     -----------------------------------------------------------------------------
+

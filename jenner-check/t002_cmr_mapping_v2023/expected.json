@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T16:44:20.037071Z",
+  "_captured_run_id": "r_78aca3b30cb14a7799d5c23277d8958a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 12 observations read from the data set IN1.YOUR_SAS_INPUT_FILE_HERE.",
+    "NOTE: The data set OUT1.YOUR_SAS_OUTPUT_FILE_HERE has 12 observations and 89 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_cmr_mapping_v2023",
+  "source_file": "hcuppy/data/CMR_Mapping_Program_v2023-1.sas",
+  "source_blob_sha": "39ce27720ba141d1966752749912d47d1f0f32d9",
+  "source_commit": "a2e9b8d4405a8ccbe710f94013a19fd96b8ee044",
+  "notes": "AHRQ Elixhauser CMR mapping macro (%comorbidity); libnames pointed at the run directory; autoexec supplies the $COMFMT format verbatim from CMR_Format_Program_v2023-1.sas, the first 25 exempt codes of each $POAXMPT_Vnn format, and a 12-row discharge sample."
+}
